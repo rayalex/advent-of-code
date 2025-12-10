@@ -53,8 +53,14 @@ def min_presses(machine: Machine) -> int:
 def part1():
   return sum(min_presses(machine) for machine in machines)
 
+def min_presses_for_joltage(machine: Machine) -> int:
+  # for part 2, we effectively do ad-hoc BFS and keep pushing the buttons
+  # until we either reach the target or exceed the limit
+
+  return 0
+
 def part2():
-  pass 
+  return sum(min_presses_for_joltage(machine) for machine in machines)
 
 parse_input()
 print("Part 1:", part1())
