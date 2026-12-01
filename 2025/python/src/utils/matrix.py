@@ -14,6 +14,11 @@ class Matrix(Generic[T]):
         return Matrix(data)
     
     @staticmethod
+    def empty(rows: int, cols: int, default: T) -> 'Matrix[T]':
+        data = [[default for _ in range(cols)] for _ in range(rows)]
+        return Matrix(data)
+    
+    @staticmethod
     def from_lines_col(lines: List[str], col_transform: Callable[[str], List[T]]) -> 'Matrix[T]':
         data = [col_transform(line) for line in lines]
         return Matrix(data)

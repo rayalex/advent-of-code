@@ -1,15 +1,17 @@
 from utils.io import read_lines_here
 from dataclasses import dataclass
 from itertools import combinations
+
 import re as regex
 
 @dataclass(frozen=True)
 class Machine:
   lights: list[bool]
   buttons: set[tuple] # set of sets? list of sets? list of tuples? so many endless possibilities!!!
+  joltages: list[int] # but why not megajolts? Hm?
 
   def __repr__(self) -> str:
-    return f"[{''.join(['#' if l else '.' for l in self.lights])}] {self.buttons}"
+    return f"[{''.join(['#' if l else '.' for l in self.lights])}] {self.buttons} {self.joltages}"
 
 lines = read_lines_here("input.txt", __file__)
 machines: list[Machine] = []
@@ -18,13 +20,16 @@ def parse_input():
   for line in lines:
     # extract [#..#] pattern and fill the lights array
     # pattern match is not really needed here, but being pedantic
-    lights = regex.findall(r'\[([\.|#]+)\]', line)[0]
-    lights = [c == '#' for c in lights] 
+    lights_str = regex.findall(r'\[([\.|#]+)\]', line)[0]
+    lights = [c == '#' for c in lights_str] 
 
-    buttons = regex.findall(r'\(.+?\)', line)
-    buttons = {tuple(map(int, b.strip("()").split(","))) for b in buttons}
+    buttons_str = regex.findall(r'\(.+?\)', line)
+    buttons = {tuple(map(int, b.strip("()").split(","))) for b in buttons_str}
 
-    machine = Machine(lights=lights, buttons=buttons)
+    joltages_strs = regex.findall(r'\{([^}]*)\}', line)[0]
+    joltages = [int(joltage) for joltage in joltages_strs.split(",")]
+
+    machine = Machine(lights=lights, buttons=buttons, joltages=joltages)
     machines.append(machine)
 
 def min_presses(machine: Machine) -> int:
@@ -53,14 +58,39 @@ def min_presses(machine: Machine) -> int:
 def part1():
   return sum(min_presses(machine) for machine in machines)
 
-def min_presses_for_joltage(machine: Machine) -> int:
-  # for part 2, we effectively do ad-hoc BFS and keep pushing the buttons
-  # until we either reach the target or exceed the limit
+def min_presses_for_joltage_z3(machine: Machine) -> int:
+  from z3 import Int, Optimize, Sum, sat
 
-  return 0
+  target = machine.joltages
+  n = len(target)
+
+  buttons = list(machine.buttons)
+  m = len(buttons)
+
+  opt = Optimize()
+
+  # press counts (>=0 integers)
+  x = [Int(f"x_{i}") for i in range(m)]
+  for xi in x:
+      opt.add(xi >= 0)
+
+  # For each counter k: sum of presses of buttons that affect k equals target[k]
+  for k in range(n):
+      opt.add(Sum([x[i] for i, b in enumerate(buttons) if k in b]) == target[k])
+
+  # minimize total presses
+  total = Sum(x)
+  opt.minimize(total)
+
+  if opt.check() != sat:
+      raise ValueError("No solution found")
+  
+  model = opt.model()
+  return model.eval(total).as_long()
+
 
 def part2():
-  return sum(min_presses_for_joltage(machine) for machine in machines)
+  return sum(min_presses_for_joltage_z3(machine) for machine in machines)
 
 parse_input()
 print("Part 1:", part1())
