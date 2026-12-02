@@ -1,0 +1,21 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+description = "Advent of Code solutions"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "polars>=1.35.2",
+    "z3-solver>=4.15.4.0",
+]
+
+[project.scripts]
+aoc = "utils.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Only the shared helpers are a real package, solutions live in src/<year>/dayNN/
+module-name = "utils"

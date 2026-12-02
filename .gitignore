@@ -1,0 +1,21 @@
+# AoC inputs (personal, not to be shared)
+*.txt
+*.csv
+
+# Python
+__pycache__/
+*.py[codz]
+*.egg-info/
+build/
+dist/
+
+# uv
+.venv/
+
+# Tooling
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+
+# macOS
+.DS_Store

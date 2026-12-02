@@ -2,3 +2,14 @@
 
 > [!CAUTION]
 > Contains Spoilers!
+
+Solutions live in `src/<year>/dayNN/main.py`, with that day's input next to it.
+Shared helpers are in `src/utils/`.
+
+## Running
+
+```sh
+uv sync                 # create .venv and install deps
+uv run aoc 2025 1       # run src/2025/day01/main.py
+uv run src/2025/day01/main.py   # same thing, by path
+```
