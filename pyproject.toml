@@ -28,6 +28,11 @@ dev = [
 [tool.ruff]
 target-version = "py313"
 line-length = 100
+indent-width = 2
+# Past years are frozen: don't lint or format them
+extend-exclude = ["src/2025"]
+# Also skip excluded files when they're passed explicitly (e.g. by an editor or pre-commit)
+force-exclude = true
 
 [tool.ruff.lint]
 select = [

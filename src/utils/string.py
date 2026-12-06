@@ -1,6 +1,6 @@
 def rotate_string(s, n):
-    if not s:
-        return s
+  if not s:
+    return s
 
-    n %= len(s)
-    return s[n:] + s[:n]
+  n %= len(s)
+  return s[n:] + s[:n]
