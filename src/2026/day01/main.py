@@ -1,6 +1,7 @@
-from utils.io import read_lines_here
 from collections import Counter
 from math import prod
+
+from utils.io import read_lines_here
 
 lines = read_lines_here("input.txt", __file__)
 counted = Counter(lines)

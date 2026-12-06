@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+
 from utils.io import read_lines_here
 
 lines = read_lines_here("input.txt", __file__)

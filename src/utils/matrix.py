@@ -1,15 +1,16 @@
-from typing import TypeVar, Callable, Generic, List
+from collections.abc import Callable
+from typing import Generic, TypeVar
 
 T = TypeVar('T')
 
 class Matrix(Generic[T]):
-    def __init__(self, data: List[List[T]]):
+    def __init__(self, data: list[list[T]]):
         self.data = data
         self.rows = len(data)
         self.cols = len(data[0]) if self.rows > 0 else 0
 
     @staticmethod
-    def from_lines(lines: List[str], transform: Callable[[str], T] = lambda x: x) -> 'Matrix[T]':
+    def from_lines(lines: list[str], transform: Callable[[str], T] = lambda x: x) -> 'Matrix[T]':
         data = [[transform(char) for char in line] for line in lines]
         return Matrix(data)
     
@@ -19,14 +20,14 @@ class Matrix(Generic[T]):
         return Matrix(data)
     
     @staticmethod
-    def from_lines_col(lines: List[str], col_transform: Callable[[str], List[T]]) -> 'Matrix[T]':
+    def from_lines_col(lines: list[str], col_transform: Callable[[str], list[T]]) -> 'Matrix[T]':
         data = [col_transform(line) for line in lines]
         return Matrix(data)
 
     def get(self, row: int, col: int) -> T:
         return self.data[row][col]
     
-    def get_row(self, row: int) -> List[T]:
+    def get_row(self, row: int) -> list[T]:
         return self.data[row]
     
     def rows_iter(self):

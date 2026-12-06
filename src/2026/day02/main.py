@@ -1,5 +1,6 @@
-from utils.io import read_lines_here
 from collections import Counter
+
+from utils.io import read_lines_here
 
 input = read_lines_here("input.txt", __file__)[0]
 pattern = 'roygbv'

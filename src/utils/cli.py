@@ -1,7 +1,7 @@
-from pathlib import Path
+import os
 import runpy
 import sys
-import os
+from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
 

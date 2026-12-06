@@ -1,7 +1,8 @@
+from itertools import combinations
+
+from utils.geometry import Rectangle
 from utils.io import read_lines_here
 from utils.vector import Vector2
-from utils.geometry import Rectangle
-from itertools import combinations
 
 points = [Vector2(*map(int, line.split(','))) for line in read_lines_here("input.txt", __file__)]
 

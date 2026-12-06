@@ -1,8 +1,9 @@
-from utils.io import read_lines_here
+import re as regex
 from dataclasses import dataclass
 from itertools import combinations
 
-import re as regex
+from utils.io import read_lines_here
+
 
 @dataclass(frozen=True)
 class Machine:

@@ -1,7 +1,8 @@
+import re
+from math import prod
+
 from utils.io import read_lines_here
 from utils.matrix import Matrix
-from math import prod
-import re
 
 lines = read_lines_here("input.txt", __file__)
 

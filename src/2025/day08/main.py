@@ -1,7 +1,8 @@
+from itertools import combinations
+from math import prod
+
 from utils.io import read_lines_here
 from utils.vector import Vector3
-from math import prod
-from itertools import combinations
 
 points = [Vector3(*map(int, line.split(','))) for line in read_lines_here("input.txt", __file__)]
 

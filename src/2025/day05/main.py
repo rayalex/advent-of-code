@@ -1,7 +1,7 @@
-from utils.io import read_lines_here
-from utils.range import parse_range, Range
 from collections import deque
 
+from utils.io import read_lines_here
+from utils.range import Range, parse_range
 
 inventory = [int(x) for x in read_lines_here("inventory.txt", __file__)]
 ranges = [parse_range(line) for line in read_lines_here("ranges.txt", __file__)]

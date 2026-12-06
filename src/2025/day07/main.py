@@ -1,10 +1,10 @@
+
 from utils.io import read_lines_here
 from utils.matrix import Matrix
-from typing import Tuple
 
 manifold = Matrix.from_lines_col(read_lines_here("input.txt", __file__), lambda x: [char for char in x])
 
-def part1(m: Matrix) -> Tuple[int, Matrix]:
+def part1(m: Matrix) -> tuple[int, Matrix]:
   """
   Run row by row and apply:
     - if row above is S or |, but we're not on a splitter generate a beam

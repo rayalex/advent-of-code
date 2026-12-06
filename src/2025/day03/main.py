@@ -1,6 +1,5 @@
-from utils.io import read_lines_here
-from typing import Tuple
 
+from utils.io import read_lines_here
 
 lines = read_lines_here("input.txt", __file__)
 
@@ -19,7 +18,7 @@ def _n_longest(input: str, n: int) -> int:
   2. Looks for the first largest digit in the window
   3. Uses the digit and moves the window after it, repeating the process until we're at the end
   """
-  def find_largest(input: str) -> Tuple[int, int]:
+  def find_largest(input: str) -> tuple[int, int]:
     """
     Looks for the largest digit in the string, returns it alongside it's index
     """

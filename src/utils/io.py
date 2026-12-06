@@ -1,6 +1,8 @@
-from pathlib import Path
-from utils.matrix import Matrix
 import sys
+from pathlib import Path
+
+from utils.matrix import Matrix
+
 
 def read_lines_from_stdin() -> list[str]:
     return [line.rstrip("\n") for line in sys.stdin]

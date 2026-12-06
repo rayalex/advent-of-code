@@ -1,5 +1,7 @@
 from dataclasses import dataclass
-from utils.vector import Vector2, LineSegment
+
+from utils.vector import LineSegment, Vector2
+
 
 @dataclass(frozen=True)
 class Rectangle:

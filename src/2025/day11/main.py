@@ -1,7 +1,7 @@
-from utils.matrix import Matrix
-from utils.io import read_lines_here
-
 import re as regex
+
+from utils.io import read_lines_here
+from utils.matrix import Matrix
 
 lines = read_lines_here("input.txt", __file__)
 
