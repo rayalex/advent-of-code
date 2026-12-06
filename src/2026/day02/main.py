@@ -1,5 +1,4 @@
 from utils.io import read_lines_here
-from utils.string import rotate_string
 from collections import Counter
 
 input = read_lines_here("input.txt", __file__)[0]
