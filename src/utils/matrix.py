@@ -1,4 +1,5 @@
 from collections.abc import Callable
+from typing import Iterator
 
 
 class Matrix[T]:
@@ -49,22 +50,31 @@ class Matrix[T]:
   def in_bounds(self, row: int, col: int) -> bool:
     return 0 <= row < self.rows and 0 <= col < self.cols
 
-  def cells_iter(self):
+  def cells_iter(self) -> Iterator[tuple[int, int, T]]:
     for r, row in enumerate(self.data):
-      for c, value in enumerate(row):
-        yield r, c, value
+        for c, value in enumerate(row):
+            yield r, c, value
 
-  def neighbors(self, row: int, col: int, diagonal: bool = False):
+  def neighbors(
+    self, row: int, col: int, diagonal: bool = False
+) -> Iterator[tuple[int, int]]:
     directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
     if diagonal:
-      directions += [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+        directions += [(-1, -1), (-1, 1), (1, -1), (1, 1)]
 
     for dr, dc in directions:
-      r, c = row + dr, col + dc
+        r, c = row + dr, col + dc
+        if self.in_bounds(r, c):
+            yield r, c
 
-      if self.in_bounds(r, c):
-        yield r, c
+  def __getitem__(self, pos: tuple[int, int]) -> T:
+    r, c = pos
+    return self.data[r][c]
+
+  def __setitem__(self, pos: tuple[int, int], value: T) -> None:
+      r, c = pos
+      self.data[r][c] = value
 
   def __repr__(self, sep="") -> str:
     return "\n".join([sep.join([str(item) for item in row]) for row in self.data])

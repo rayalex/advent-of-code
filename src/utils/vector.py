@@ -29,9 +29,27 @@ class Vector2:
       raise ValueError("Cannot normalize a zero vector")
     return Vector2(self.x / mag, self.y / mag)
 
+  def perpendicular(self) -> "Vector2":
+    return Vector2(-self.y, self.x)
+
+  def magnitude_squared(self) -> float:
+    return self.dot(self)
+
+  def manhattan_distance(self, other: "Vector2") -> float:
+    return abs(self.x - other.x) + abs(self.y - other.y)
+
   @staticmethod
   def distance(v1: "Vector2", v2: "Vector2") -> float:
     return ((v1.x - v2.x) ** 2 + (v1.y - v2.y) ** 2) ** 0.5
+
+  def __truediv__(self, scalar: float) -> "Vector2":
+    return Vector2(self.x / scalar, self.y / scalar)
+
+  def __neg__(self) -> "Vector2":
+    return Vector2(-self.x, -self.y)
+
+  def __rmul__(self, scalar: float) -> "Vector2":
+    return self * scalar
 
   def __repr__(self) -> str:
     return f"Vector2({self.x}, {self.y})"
