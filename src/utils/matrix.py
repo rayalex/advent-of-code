@@ -1,10 +1,7 @@
 from collections.abc import Callable
-from typing import Generic, TypeVar
-
-T = TypeVar("T")
 
 
-class Matrix(Generic[T]):
+class Matrix[T]:
   def __init__(self, data: list[list[T]]):
     self.data = data
     self.rows = len(data)
@@ -32,8 +29,7 @@ class Matrix(Generic[T]):
     return self.data[row]
 
   def rows_iter(self):
-    for row in self.data:
-      yield row
+    yield from self.data
 
   def cols_iter(self):
     for col in range(self.cols):
