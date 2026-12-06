@@ -4,6 +4,7 @@ from utils.io import read_lines_here
 # it has only one line
 lines = read_lines_here("input.csv", __file__)[0].split(",")  # type: ignore
 
+
 def part1(data: list[str]) -> int:
     """
     We iteratively check all the numbers in range (inclusive).
@@ -25,10 +26,11 @@ def part1(data: list[str]) -> int:
             iLen = len(iStr)
 
             # check if the string is repeated
-            if iLen % 2 == 0 and iStr[0:iLen//2] == iStr[-iLen//2:]:
+            if iLen % 2 == 0 and iStr[0 : iLen // 2] == iStr[-iLen // 2 :]:
                 sum += i
 
     return sum
+
 
 def part2(data: list[str]) -> int:
     """
@@ -52,10 +54,10 @@ def part2(data: list[str]) -> int:
     """
 
     def split_by_length(s: str, size: int) -> list[str]:
-        if(len(s)) % size != 0:
+        if (len(s)) % size != 0:
             return []
-        
-        return [s[i:i+size] for i in range(0, len(s), size)]
+
+        return [s[i : i + size] for i in range(0, len(s), size)]
 
     sum = 0
     for r in data:
@@ -72,9 +74,10 @@ def part2(data: list[str]) -> int:
                 # NOTE: len(set(...)) is too slow
                 if len(splits) >= 2 and len(set(splits)) == 1:
                     sum += i
-                    break # break on first match
+                    break  # break on first match
 
     return sum
+
 
 print("Part 1:", part1(lines))
 print("Part 2:", part2(lines))

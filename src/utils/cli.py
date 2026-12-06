@@ -5,6 +5,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1]
 
+
 def main() -> None:
     if len(sys.argv) != 3:
         sys.exit("usage: aoc <year> <day>")
@@ -12,6 +13,6 @@ def main() -> None:
     script = SRC / year / f"day{day:02d}" / "main.py"
     if not script.exists():
         sys.exit(f"no solution at {script.relative_to(SRC.parent)}")
-    
+
     os.chdir(script.parent)
     runpy.run_path(str(script), run_name="__main__")
