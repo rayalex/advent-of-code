@@ -36,6 +36,8 @@ def part2():
     if value == "#"
   }
 
+  # we check for squares by considering every pair a diagonal of a potential square
+  # and check against the other diagonal if it exists
   for a, c in combinations(points, 2):
     midpoint = (a + c) / 2
     half_diagonal = (c - a) / 2
